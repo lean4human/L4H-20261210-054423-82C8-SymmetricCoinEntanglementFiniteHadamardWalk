@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054423-82C8-SymmetricCoinEntanglementFiniteHadamardWalk",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $P\\ge 1$, let $I=\\{0,1\\}\\times\\mathbb{Z}/P\\mathbb{Z}$ be the set of modes of a one-photon quantum walk on a circle. Each step applies the Hadamard gate $H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ to the coin and then shifts the coin-$0$ component one site to the left and the coin-$1$ component one site to the right, modulo $P$. Write $T$ for this step. For a normalized coin $c=(\\alpha,\\beta)$ initially localized at position $0$, let $\\lambda_{P,n,c}=T^n(c\\otimes|0\\rangle)$ be the resulting mode amplitudes after $n$ steps.\n\nFor a mode amplitude family $\\lambda$, write $|\\psi_\\lambda\\rangle=\\sum_{k\\in I}\\lambda_k|1_k\\rangle$, where $|1_k\\rangle$ has one photon in mode $k$ and vacuum in every other mode. The geometric entanglement across the individual modes is\n$$\nE_g(\\lambda)=1-\\sup_{\\substack{z_k\\in\\mathbb{C}^2,\\ \\|z_k\\|=1\\\\ k\\in I}}\\left|\\left\\langle \\bigotimes_{k\\in I}z_k \\,\\middle|\\, \\psi_\\lambda\\right\\rangle\\right|^2 .\n$$\nThe two coordinates of each local factor $z_k$ are the vacuum and one-photon amplitudes.\n\nDoes the symmetric initial coin $c_*=(1,i)/\\sqrt{2}$ maximize this entanglement for every circle size and every time? Equivalently, does\n$$\nE_g(\\lambda_{P,n,c})\\le E_g(\\lambda_{P,n,c_*})\n$$\nhold for every $P\\ge 1$, every integer $n\\ge 0$, and every $c=(\\alpha,\\beta)\\in\\mathbb{C}^2$ with $|\\alpha|^2+|\\beta|^2=1$?",
+          "title": "Symmetric-coin maximality of full-mode entanglement in Hadamard walks on finite circles",
+          "value": "The conjecture asks whether a single localized initial coin attains the largest geometric entanglement across the individual modes at every time and every finite circle size."
+        },
+        "zh": {
+          "statement": "设整数 $P\\ge 1$。圆环上的单光子量子行走以 $I=\\{0,1\\}\\times\\mathbb{Z}/P\\mathbb{Z}$ 为模式集合。每一步先对硬币施加 Hadamard 门 $H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$，再将硬币标签为 $0$ 的分量向左移一格、标签为 $1$ 的分量向右移一格，位置按模 $P$ 计算。将这一步记为 $T$。对从位置 $0$ 出发的归一化初始硬币态 $c=(\\alpha,\\beta)$，记 $n$ 步后的模式振幅为 $\\lambda_{P,n,c}=T^n(c\\otimes|0\\rangle)$。\n\n对一族模式振幅 $\\lambda$，记 $|\\psi_\\lambda\\rangle=\\sum_{k\\in I}\\lambda_k|1_k\\rangle$，其中 $|1_k\\rangle$ 表示模式 $k$ 有一个光子，其余模式均为真空态。按单个模式划分得到的几何纠缠为\n$$\nE_g(\\lambda)=1-\\sup_{\\substack{z_k\\in\\mathbb{C}^2,\\ \\|z_k\\|=1\\\\ k\\in I}}\\left|\\left\\langle \\bigotimes_{k\\in I}z_k \\,\\middle|\\, \\psi_\\lambda\\right\\rangle\\right|^2 .\n$$\n每个局部因子 $z_k$ 的两个坐标分别是真空与单光子振幅。\n\n对称初始硬币态 $c_*=(1,i)/\\sqrt{2}$ 是否在任意圆环大小和任意时刻都使这一纠缠取到最大值？也就是说，对所有 $P\\ge 1$、所有整数 $n\\ge 0$，以及所有满足 $|\\alpha|^2+|\\beta|^2=1$ 的 $c=(\\alpha,\\beta)\\in\\mathbb{C}^2$，是否都有\n$$\nE_g(\\lambda_{P,n,c})\\le E_g(\\lambda_{P,n,c_*})\\ ?\n$$",
+          "title": "有限圆环上的 Hadamard 量子行走中，对称初始硬币态的全模纠缠极大性",
+          "value": "该猜想问，同一个局域初始硬币态能否在任意圆环大小及任意时刻，使各单独模式之间的几何纠缠达到最大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Emil K. F. Donkersloot",
+          "René Sondenheimer",
+          "Jan Sperling"
+        ],
+        "locator": "§III C 2, “Arbitrary localized initial conditions”, printed p. 8, right column, final paragraph.",
+        "path": "README.md",
+        "prior_credit": "Donkersloot, Sondenheimer and Sperling stated the expectation and reported numerical support in arXiv:2603.24679v1. The TrureTuring project proves the complete finite-circle inequality in D5.S3.Quantum.Walks.SymmetricCoinMaximalWalkEntanglement.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "9d47264d2f1c3a0d3e8b2835a87099022a7fdac7",
+        "sha256": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849"
+      },
+      "state": "preparing",
+      "target_digest": "5348c94387cf3ef429b0f20b9e9362b220b0082f9bd43f1ee35a941a92bf3bf1"
+    }
+  }
 }
