@@ -24,6 +24,30 @@
           "value": "该猜想问，同一个局域初始硬币态能否在任意圆环大小及任意时刻，使各单独模式之间的几何纠缠达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "The size and time quantifiers include p = 1 and n = 0. The modulus has one residue at p = 1, and the zeroth iterate is the localized input.",
+        "correspondence": {
+          "conclusion": "At fixed size and time the arbitrary localized coin’s full-mode geometric entanglement is at most that of the symmetric coin.",
+          "correspondence": "The frozen README and the final Lean proposition agree on size, time, initial conditions, full partition and order. The prior TrureTuring proof refers to the same inequality.",
+          "definitions": "The source uses the Hadamard gate and periodic controlled shift of Eqs. (1)–(2), the localized coin of Eq. (25), and the single-photon full partition of Eqs. (17) and (22).",
+          "hypotheses": "The circle has positive integer size, time is a nonnegative integer, and a single photon starts at position zero with an arbitrary complex unit coin.",
+          "reviewer": "site-review-8mcZcLebd9oiJ1TR-yFuCZiWxIAXi5KrC1uUAenU4AQ",
+          "scope": "The audited obligation is the finite Hadamard circle expectation on printed page 8. The infinite-line limit, interpolation, and multiple-walker scenarios have distinct source coordinates.",
+          "source_statement": "The last paragraph of arXiv:2603.24679v1 §III C 2, printed page 8, expects every finite Hadamard circle and time to attain maximum full-mode entanglement with the same symmetric initial coin."
+        },
+        "dependencies": "The frozen Lean source imports Mathlib and defines its own walk and overlap. The separate solution imports the fixed TrureTuring declaration to discharge the positive target.",
+        "domains": "Circle positions are ZMod p, coins and local factors have two complex coordinates, full-mode occupations are Boolean, and the entanglement value is real.",
+        "evidence": {
+          "audit_sha256": "6b2b9f52b5608c4c3e7a6993bb54e0a18b51fa2644c73fe2a7d28164e627b549",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d87e4a2fe4837eddb66a41ab574e552eb03982034813ad82bbfe172f80bee42"
+        },
+        "nonvacuity": "Unit coins exist and the symmetric coin is admissible. The product family of vacuum factors belongs to the supremum domain, which is bounded by the squared state norm.",
+        "preparer": "site-publication-9d47264d2f1c3a0d3e8b2835a87099022a7fdac7",
+        "reviewer": "site-review-8mcZcLebd9oiJ1TR-yFuCZiWxIAXi5KrC1uUAenU4AQ",
+        "source_sha256": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849",
+        "target_digest": "5348c94387cf3ef429b0f20b9e9362b220b0082f9bd43f1ee35a941a92bf3bf1"
+      },
       "source": {
         "authors": [
           "Emil K. F. Donkersloot",
@@ -36,7 +60,7 @@
         "revision": "9d47264d2f1c3a0d3e8b2835a87099022a7fdac7",
         "sha256": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5348c94387cf3ef429b0f20b9e9362b220b0082f9bd43f1ee35a941a92bf3bf1"
     }
   }

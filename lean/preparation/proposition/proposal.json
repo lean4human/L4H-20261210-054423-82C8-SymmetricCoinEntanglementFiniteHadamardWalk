@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $P\\ge 1$, let $I=\\{0,1\\}\\times\\mathbb{Z}/P\\mathbb{Z}$ be the set of modes of a one-photon quantum walk on a circle.",
+      "id": "finite-periodic-modes",
+      "lean_fragment": "(p : ℕ) (ψ : Fin 2 × ZMod p → ℂ) : Fin 2 × ZMod p → ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each step applies the Hadamard gate $H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ to the coin and then shifts the coin-$0$ component one site to the left and the coin-$1$ component one site to the right, modulo $P$.",
+      "id": "hadamard-and-shift",
+      "lean_fragment": "    (ψ (0, j.2 + 1) + ψ (1, j.2 + 1)) / (Real.sqrt 2 : ℂ)\n  else (ψ (0, j.2 - 1) - ψ (1, j.2 - 1)) / (Real.sqrt 2 : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a normalized coin $c=(\\alpha,\\beta)$ initially localized at position $0$, let $\\lambda_{P,n,c}=T^n(c\\otimes|0\\rangle)$ be the resulting mode amplitudes after $n$ steps.",
+      "id": "localized-evolution",
+      "lean_fragment": "(HadamardCircle.hadamardStep p)^[n] (fun j => if j.2 = 0 then c j.1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $c=(\\alpha,\\beta)\\in\\mathbb{C}^2$ with $|\\alpha|^2+|\\beta|^2=1$?",
+      "id": "unit-coin",
+      "lean_fragment": "def HadamardCircle.unitSpinor (c : Fin 2 → ℂ) : Prop :=\n  ∑ b, Complex.normSq (c b) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a mode amplitude family $\\lambda$, write $|\\psi_\\lambda\\rangle=\\sum_{k\\in I}\\lambda_k|1_k\\rangle$, where $|1_k\\rangle$ has one photon in mode $k$ and vacuum in every other mode.",
+      "id": "single-photon-partition",
+      "lean_fragment": "exact fun s => ∑ k, if s = Function.update (fun _ => false) k true then lam k else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The geometric entanglement across the individual modes is\n$$\nE_g(\\lambda)=1-\\sup_{\\substack{z_k\\in\\mathbb{C}^2,\\ \\|z_k\\|=1\\\\ k\\in I}}\\left|\\left\\langle \\bigotimes_{k\\in I}z_k \\,\\middle|\\, \\psi_\\lambda\\right\\rangle\\right|^2 .\n$$",
+      "id": "geometric-measure",
+      "lean_fragment": "sSup {t | ∃ z : ι → Fin 2 → ℂ,\n    HadamardCircle.unitFactors z ∧ t = Complex.normSq (HadamardCircle.overlap lam z)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the symmetric initial coin $c_*=(1,i)/\\sqrt{2}$ maximize this entanglement for every circle size and every time?",
+      "id": "symmetric-coin",
+      "lean_fragment": "noncomputable def HadamardCircle.cStar : Fin 2 → ℂ :=\n  ![1 / (Real.sqrt 2 : ℂ), Complex.I / (Real.sqrt 2 : ℂ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\nE_g(\\lambda_{P,n,c})\\le E_g(\\lambda_{P,n,c_*})\n$$\nhold for every $P\\ge 1$, every integer $n\\ge 0$, and every $c=(\\alpha,\\beta)\\in\\mathbb{C}^2$ with $|\\alpha|^2+|\\beta|^2=1$?",
+      "id": "maximality-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : 1 ≤ p) (n : ℕ) (c : Fin 2 → ℂ), HadamardCircle.unitSpinor c →\n    letI : NeZero p := ⟨by omega⟩\n    HadamardCircle.geometricEntanglement (HadamardCircle.walkState p n c) ≤\n      HadamardCircle.geometricEntanglement (HadamardCircle.walkState p n HadamardCircle.cStar)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d47264d2f1c3a0d3e8b2835a87099022a7fdac7",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete finite-circle inequality with explicit periodic shifts, an arbitrary unit complex coin, and the squared overlap over the individual optical modes.",
+      "credit": "Emil K. F. Donkersloot, René Sondenheimer and Jan Sperling stated the expectation with numerical support in arXiv:2603.24679v1, §III C 2, printed page 8. TrureTuring proved the finite-circle inequality at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The question asks whether one localized input coin attains the largest full-mode geometric entanglement for every finite Hadamard circle and every time.",
+      "statement": "For an integer $P\\ge 1$, let $I=\\{0,1\\}\\times\\mathbb{Z}/P\\mathbb{Z}$ be the set of modes of a one-photon quantum walk on a circle. Each step applies the Hadamard gate $H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ to the coin and then shifts the coin-$0$ component one site to the left and the coin-$1$ component one site to the right, modulo $P$. Write $T$ for this step. For a normalized coin $c=(\\alpha,\\beta)$ initially localized at position $0$, let $\\lambda_{P,n,c}=T^n(c\\otimes|0\\rangle)$ be the resulting mode amplitudes after $n$ steps.\n\nFor a mode amplitude family $\\lambda$, write $|\\psi_\\lambda\\rangle=\\sum_{k\\in I}\\lambda_k|1_k\\rangle$, where $|1_k\\rangle$ has one photon in mode $k$ and vacuum in every other mode. The geometric entanglement across the individual modes is\n$$\nE_g(\\lambda)=1-\\sup_{\\substack{z_k\\in\\mathbb{C}^2,\\ \\|z_k\\|=1\\\\ k\\in I}}\\left|\\left\\langle \\bigotimes_{k\\in I}z_k \\,\\middle|\\, \\psi_\\lambda\\right\\rangle\\right|^2 .\n$$\nThe two coordinates of each local factor $z_k$ are the vacuum and one-photon amplitudes.\n\nDoes the symmetric initial coin $c_*=(1,i)/\\sqrt{2}$ maximize this entanglement for every circle size and every time? Equivalently, does\n$$\nE_g(\\lambda_{P,n,c})\\le E_g(\\lambda_{P,n,c_*})\n$$\nhold for every $P\\ge 1$, every integer $n\\ge 0$, and every $c=(\\alpha,\\beta)\\in\\mathbb{C}^2$ with $|\\alpha|^2+|\\beta|^2=1$?",
+      "title": "Symmetric-coin maximality of full-mode entanglement in Hadamard walks on finite circles"
+    },
+    "zh": {
+      "contribution": "形式化目标明确写出了周期位移、任意复数单位硬币态、按单个光学模式取乘积态的重叠平方，以及对圆环大小和步数的全称比较。",
+      "credit": "Emil K. F. Donkersloot、René Sondenheimer 和 Jan Sperling 在 arXiv:2603.24679v1 第 III C 2 节印刷第 8 页提出这一预期并给出数值支持。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 证明了有限圆环不等式。",
+      "motivation": "同一个局域初始硬币态能否在任意有限圆环及任意步数下，使按单个模式划分的几何纠缠达到最大值？",
+      "statement": "设整数 $P\\ge 1$。圆环上的单光子量子行走以 $I=\\{0,1\\}\\times\\mathbb{Z}/P\\mathbb{Z}$ 为模式集合。每一步先对硬币施加 Hadamard 门 $H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$，再将硬币标签为 $0$ 的分量向左移一格、标签为 $1$ 的分量向右移一格，位置按模 $P$ 计算。将这一步记为 $T$。对从位置 $0$ 出发的归一化初始硬币态 $c=(\\alpha,\\beta)$，记 $n$ 步后的模式振幅为 $\\lambda_{P,n,c}=T^n(c\\otimes|0\\rangle)$。\n\n对一族模式振幅 $\\lambda$，记 $|\\psi_\\lambda\\rangle=\\sum_{k\\in I}\\lambda_k|1_k\\rangle$，其中 $|1_k\\rangle$ 表示模式 $k$ 有一个光子，其余模式均为真空态。按单个模式划分得到的几何纠缠为\n$$\nE_g(\\lambda)=1-\\sup_{\\substack{z_k\\in\\mathbb{C}^2,\\ \\|z_k\\|=1\\\\ k\\in I}}\\left|\\left\\langle \\bigotimes_{k\\in I}z_k \\,\\middle|\\, \\psi_\\lambda\\right\\rangle\\right|^2 .\n$$\n每个局部因子 $z_k$ 的两个坐标分别是真空与单光子振幅。\n\n对称初始硬币态 $c_*=(1,i)/\\sqrt{2}$ 是否在任意圆环大小和任意时刻都使这一纠缠取到最大值？也就是说，对所有 $P\\ge 1$、所有整数 $n\\ge 0$，以及所有满足 $|\\alpha|^2+|\\beta|^2=1$ 的 $c=(\\alpha,\\beta)\\in\\mathbb{C}^2$，是否都有\n$$\nE_g(\\lambda_{P,n,c})\\le E_g(\\lambda_{P,n,c_*})\\ ?\n$$",
+      "title": "有限圆环上的 Hadamard 量子行走中，对称初始硬币态的全模纠缠极大性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054423-82C8-SymmetricCoinEntanglementFiniteHadamardWalk",
+  "review_scope": {
+    "boundary_cases": "The size and time quantifiers include p = 1 and n = 0. The modulus has one residue at p = 1, and the zeroth iterate is the localized input.",
+    "correspondence": {
+      "conclusion": "At fixed size and time the arbitrary localized coin’s full-mode geometric entanglement is at most that of the symmetric coin.",
+      "correspondence": "The frozen README and the final Lean proposition agree on size, time, initial conditions, full partition and order. The prior TrureTuring proof refers to the same inequality.",
+      "definitions": "The source uses the Hadamard gate and periodic controlled shift of Eqs. (1)–(2), the localized coin of Eq. (25), and the single-photon full partition of Eqs. (17) and (22).",
+      "hypotheses": "The circle has positive integer size, time is a nonnegative integer, and a single photon starts at position zero with an arbitrary complex unit coin.",
+      "reviewer": "site-review-8mcZcLebd9oiJ1TR-yFuCZiWxIAXi5KrC1uUAenU4AQ",
+      "scope": "The audited obligation is the finite Hadamard circle expectation on printed page 8. The infinite-line limit, interpolation, and multiple-walker scenarios have distinct source coordinates.",
+      "source_statement": "The last paragraph of arXiv:2603.24679v1 §III C 2, printed page 8, expects every finite Hadamard circle and time to attain maximum full-mode entanglement with the same symmetric initial coin."
+    },
+    "dependencies": "The frozen Lean source imports Mathlib and defines its own walk and overlap. The separate solution imports the fixed TrureTuring declaration to discharge the positive target.",
+    "domains": "Circle positions are ZMod p, coins and local factors have two complex coordinates, full-mode occupations are Boolean, and the entanglement value is real.",
+    "nonvacuity": "Unit coins exist and the symmetric coin is admissible. The product family of vacuum factors belongs to the supremum domain, which is bounded by the squared state norm.",
+    "preparer": "site-publication-9d47264d2f1c3a0d3e8b2835a87099022a7fdac7",
+    "reviewer": "site-review-8mcZcLebd9oiJ1TR-yFuCZiWxIAXi5KrC1uUAenU4AQ",
+    "source_sha256": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849",
+    "target_digest": "5348c94387cf3ef429b0f20b9e9362b220b0082f9bd43f1ee35a941a92bf3bf1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emil K. F. Donkersloot",
+      "René Sondenheimer",
+      "Jan Sperling"
+    ],
+    "locator": "§III C 2, “Arbitrary localized initial conditions”, printed p. 8, right column, final paragraph.",
+    "path": "README.md",
+    "prior_credit": "Donkersloot, Sondenheimer and Sperling stated the expectation and reported numerical support in arXiv:2603.24679v1. The TrureTuring project proves the complete finite-circle inequality in D5.S3.Quantum.Walks.SymmetricCoinMaximalWalkEntanglement.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "9d47264d2f1c3a0d3e8b2835a87099022a7fdac7",
+    "sha256": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849"
+  },
+  "source_digest": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849",
+  "sources": {
+    "README.md": {
+      "sha256": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexConjugate\n\n/-- Apply the Hadamard gate, then shift coin component 0 left and 1 right. -/\nnoncomputable def HadamardCircle.hadamardStep\n    (p : ℕ) (ψ : Fin 2 × ZMod p → ℂ) : Fin 2 × ZMod p → ℂ :=\n  fun j => if j.1 = 0 then\n    (ψ (0, j.2 + 1) + ψ (1, j.2 + 1)) / (Real.sqrt 2 : ℂ)\n  else (ψ (0, j.2 - 1) - ψ (1, j.2 - 1)) / (Real.sqrt 2 : ℂ)\n\nnoncomputable def HadamardCircle.walkState\n    (p n : ℕ) (c : Fin 2 → ℂ) : Fin 2 × ZMod p → ℂ :=\n  (HadamardCircle.hadamardStep p)^[n] (fun j => if j.2 = 0 then c j.1 else 0)\n\nnoncomputable def HadamardCircle.cStar : Fin 2 → ℂ :=\n  ![1 / (Real.sqrt 2 : ℂ), Complex.I / (Real.sqrt 2 : ℂ)]\n\ndef HadamardCircle.unitSpinor (c : Fin 2 → ℂ) : Prop :=\n  ∑ b, Complex.normSq (c b) = 1\n\n/-- Coordinates of the state with one photon, indexed by mode occupations. -/\nnoncomputable def HadamardCircle.wState {ι : Type*} [Fintype ι]\n    (lam : ι → ℂ) : (ι → Bool) → ℂ := by\n  classical\n  exact fun s => ∑ k, if s = Function.update (fun _ => false) k true then lam k else 0\n\nnoncomputable def HadamardCircle.productState {ι : Type*} [Fintype ι]\n    (z : ι → Fin 2 → ℂ) : (ι → Bool) → ℂ :=\n  fun s => ∏ k, z k (if s k then 1 else 0)\n\ndef HadamardCircle.unitFactors {ι : Type*} (z : ι → Fin 2 → ℂ) : Prop :=\n  ∀ k, HadamardCircle.unitSpinor (z k)\n\nnoncomputable def HadamardCircle.overlap {ι : Type*} [Fintype ι]\n    (lam : ι → ℂ) (z : ι → Fin 2 → ℂ) : ℂ := by\n  classical\n  exact ∑ s : ι → Bool, conj (HadamardCircle.productState z s) * HadamardCircle.wState lam s\n\nnoncomputable def HadamardCircle.gMax {ι : Type*} [Fintype ι] (lam : ι → ℂ) : ℝ :=\n  sSup {t | ∃ z : ι → Fin 2 → ℂ,\n    HadamardCircle.unitFactors z ∧ t = Complex.normSq (HadamardCircle.overlap lam z)}\n\nnoncomputable def HadamardCircle.geometricEntanglement {ι : Type*} [Fintype ι]\n    (lam : ι → ℂ) : ℝ :=\n  1 - HadamardCircle.gMax lam\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : 1 ≤ p) (n : ℕ) (c : Fin 2 → ℂ), HadamardCircle.unitSpinor c →\n    letI : NeZero p := ⟨by omega⟩\n    HadamardCircle.geometricEntanglement (HadamardCircle.walkState p n c) ≤\n      HadamardCircle.geometricEntanglement (HadamardCircle.walkState p n HadamardCircle.cStar)\n",
+    "state": "preparing",
+    "target_digest": "5348c94387cf3ef429b0f20b9e9362b220b0082f9bd43f1ee35a941a92bf3bf1"
+  },
+  "target_id": "proposition"
+}
