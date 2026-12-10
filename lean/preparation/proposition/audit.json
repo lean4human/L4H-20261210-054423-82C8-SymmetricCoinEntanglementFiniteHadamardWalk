@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At p = 1 there is one residue class and two distinct modes, distinguished by their coin labels.",
+      "clause": "finite-periodic-modes",
+      "conclusion": "Both entanglement values are evaluated on the same finite circle and use the same mode labels.",
+      "definitions": "Fin 2 gives the two coin labels and ZMod p gives the periodic positions, so each pair labels one of the 2p modes.",
+      "dependencies": "Mathlib supplies Fin, ZMod and the finite mode instance under NeZero p. The periodic convention is fixed in §II A 1.",
+      "hypotheses": "The target requires 1 ≤ p and derives NeZero p before summing over the finite mode type.",
+      "nonvacuity": "The admissible circle sizes include p = 1. For each positive p the position zero and both coin labels exist.",
+      "quantifiers": "The same arbitrary positive circle size indexes both sides of the inequality and every step of the recurrence.",
+      "scope_and_credit": "The finite-circle convention is from Donkersloot, Sondenheimer and Sperling, §II A 1 and §II A 2, especially Eq. (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coin 0 at the last site reads the first site and coin 1 at the first site reads the last site. At p = 1 both shifts fix the unique site.",
+      "clause": "hadamard-and-shift",
+      "conclusion": "The recurrence applies the Hadamard coin first and transports the resulting components in the two source directions.",
+      "definitions": "The output at coin 0 and position x is the Hadamard sum at x + 1. At coin 1 it is the Hadamard difference at x − 1.",
+      "dependencies": "The two rows come from Eq. (1), the displacement signs from the left and right shifts in Eq. (2), and both use Mathlib complex arithmetic.",
+      "hypotheses": "Both inputs to a Hadamard row have the same source position, with predecessor arithmetic taken modulo p.",
+      "nonvacuity": "Hadamard entries use the positive square root of two and each residue has both a predecessor and a successor.",
+      "quantifiers": "The step is defined at every output coin–position mode for every positive circle size used in the proposition.",
+      "scope_and_credit": "The walk uses the fixed Hadamard gate and periodic controlled shift specified by the paper in §II A 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the iteration is the identity. At p = 1 the condition j.2 = 0 holds at the sole position.",
+      "clause": "localized-evolution",
+      "conclusion": "walkState is the mode amplitude family of the one-photon state after n time steps from the specified coin.",
+      "definitions": "The starting function is c at position zero and zero elsewhere. Function iteration applies the single step n times.",
+      "dependencies": "The construction uses hadamardStep and the usual Mathlib function iterate. The source gives T to the nth power and Eq. (25).",
+      "hypotheses": "The only initial position is zero and the target requires the input coin to have unit norm.",
+      "nonvacuity": "The vector with coin amplitudes (1,0) at position zero gives an admissible input at every allowed circle size.",
+      "quantifiers": "The evolution is defined for each natural n, positive p and initial coin in the target, with the same n on both sides.",
+      "scope_and_credit": "The paper fixes position zero in Eq. (25) and uses those localized initial coins for circle walks in §III C 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two pure basis coins, with amplitudes (1,0) and (0,1), both satisfy the normalization equation.",
+      "clause": "unit-coin",
+      "conclusion": "The proposed upper bound applies to the entire unit sphere in the two-dimensional complex coin space.",
+      "definitions": "Summing Complex.normSq over Fin 2 gives the sum of the squared moduli of α and β.",
+      "dependencies": "Eq. (25) supplies polar coordinates for all unit coins up to an overall phase, which cancels from the squared overlap.",
+      "hypotheses": "The equation sets the sum to one and allows a zero coordinate as well as an arbitrary relative complex phase.",
+      "nonvacuity": "The two basis coins and the symmetric coin each supply a concrete unit input on every positive circle.",
+      "quantifiers": "Every pair of complex amplitudes with unit norm is eligible at each allowed circle size and time.",
+      "scope_and_credit": "The arbitrary localized coin follows the scope of the paper’s §III C 2 and its reference to Eq. (25).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All-vacuum and multiple-occupation coordinates are zero. A zero mode amplitude simply gives a zero one-photon coordinate.",
+      "clause": "single-photon-partition",
+      "conclusion": "The W-state representation retains precisely the optical amplitudes on the sector of total photon number one.",
+      "definitions": "Updating the all-false assignment at k creates exactly the basis vector with one photon in mode k.",
+      "dependencies": "The target uses a finite sum and Function.update. Eqs. (17) and (22) give the W state and its local basis.",
+      "hypotheses": "The evolution carries one photon, and each mode contributes a vacuum and a one-photon coordinate to the tensor description.",
+      "nonvacuity": "There are two modes even for a one-site circle, and each of them has a distinct single-excitation basis assignment.",
+      "quantifiers": "The finite sum ranges over every coin–position mode. The state has a coordinate for every Boolean occupation assignment.",
+      "scope_and_credit": "The individual-mode partition is the paper’s full partition in §II C 1 and the single-photon setting of §III C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A local factor may be a pure vacuum or one-photon state. Projection of a full Fock factor to zero gives zero overlap.",
+      "clause": "geometric-measure",
+      "conclusion": "geometricEntanglement subtracts gMax from one, as in Eq. (13), using the squared modulus of the complex product overlap.",
+      "definitions": "productState multiplies the selected vacuum or one-photon coordinates. overlap conjugates this product state and gMax takes the supremum of its squared overlap.",
+      "dependencies": "Eqs. (9), (12) and (13) specify the product overlap measure. Eq. (22) identifies the two local coordinates used by the target.",
+      "hypotheses": "unitFactors imposes unit norm separately on every local factor in the two-dimensional vacuum and one-photon space.",
+      "nonvacuity": "The family with vacuum at every mode is admissible. The product states have unit norm, so Cauchy–Schwarz bounds the squared overlaps.",
+      "quantifiers": "The supremum ranges over all indexed families of complex local factors, with a unit factor at every individual mode.",
+      "scope_and_credit": "This is the paper’s pure-state geometric measure for the partition into individual modes, as used in §III C 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This coin is defined independently of the circle size and time, so it applies at p = 1 and n = 0 as well.",
+      "clause": "symmetric-coin",
+      "conclusion": "The right-hand walk in the comparison starts at position zero with precisely the symmetric coin of the source expectation.",
+      "definitions": "The first coin coordinate is real and positive and the second is i times the first, as at θ = ϕ = π/2 in Eq. (25).",
+      "dependencies": "Eq. (25), the angles specified on page 8 and the explicit endpoint on page 9 agree with the two Lean coordinates.",
+      "hypotheses": "Both squared moduli are one half, so the comparison coin satisfies the same unit norm constraint.",
+      "nonvacuity": "The normalized symmetric coin is itself among the initial coins compared on the left and attains equality there.",
+      "quantifiers": "The same coin cStar is used as the comparison coin at each positive circle size and every natural time.",
+      "scope_and_credit": "Donkersloot, Sondenheimer and Sperling identify this symmetric walk in §III C 2, page 8, right column, final paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers include the one-site circle and time zero. A comparison with c equal to cStar is an equality.",
+      "clause": "maximality-direction",
+      "conclusion": "The arbitrary coin’s entanglement is at most the symmetric coin’s. This is the positive proposition and allows ties.",
+      "definitions": "Both sides use geometricEntanglement and walkState for the same p and n, with the coin varying on the left.",
+      "dependencies": "The frozen proposition uses Mathlib and its local definitions. The separate proof candidate applies the fixed TrureTuring result to the matching claim.",
+      "hypotheses": "The size lower bound yields NeZero p and the unitSpinor premise restricts the comparison to physical initial coins.",
+      "nonvacuity": "Positive sizes and unit coins exist, and the cStar comparison attains the proposed upper bound on every allowed size and time.",
+      "quantifiers": "Lean quantifies universally over positive natural p, natural n and every normalized complex coin c with no time cutoff.",
+      "scope_and_credit": "The preprint states the expectation and gives numerical support on page 8. TrureTuring supplies the general finite-circle proof at the recorded revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d87e4a2fe4837eddb66a41ab574e552eb03982034813ad82bbfe172f80bee42",
+  "repository": "lean4human/L4H-20261210-054423-82C8-SymmetricCoinEntanglementFiniteHadamardWalk",
+  "reviewer_operation": "site-review-8mcZcLebd9oiJ1TR-yFuCZiWxIAXi5KrC1uUAenU4AQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit accounts for the periodic mode set, Hadamard gate and shift, localized evolution, initial coin norm, single-photon encoding, product overlap, symmetric coin, and the full quantified inequality in the frozen README. The definitions agree with Eqs. (1)–(2), (9), (12)–(13), (17), (22) and (25). Every unit complex coin has the angular form of Eq. (25) up to an overall phase, which leaves the squared product overlap unchanged. The single-photon sector uses the vacuum and one-photon coordinates in each mode. The final paragraph of §III C 2 identifies the symmetric coin and states its expected maximality over graph sizes and time steps. The paper reports numerical checks. The general finite-circle proof is credited to TrureTuring.",
+  "source_digest": "df7a4caf9dc48d98aac61b22359dda2b0e21fbd958042adb20580fbcd8200849",
+  "target_id": "proposition"
+}
